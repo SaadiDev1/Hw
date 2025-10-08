@@ -945,7 +945,7 @@ const HOPWebsite = () => {
                     <h3 className="font-semibold text-slate-900 mb-1">
                       Telefon
                     </h3>
-                    <p className="text-gray-700">+46 XX XXX XX XX</p>
+                    <p className="text-gray-700">+46 73 365 96 54</p>
                   </div>
                 </div>
 

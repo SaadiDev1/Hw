@@ -7,18 +7,42 @@ import {
   Users,
   Phone,
   Mail,
-  MapPin,
   CheckCircle,
   Briefcase,
   Truck,
   Package,
   Star,
-  Send,
+  DollarSign,
+  FileText,
+  BarChart3,
+  UserPlus,
+  Settings,
+  Plus,
+  ArrowLeft,
+  AlertCircle,
 } from "lucide-react";
 
-const HOPWebsite = () => {
+const HOPSystem = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState("home");
+  const [isAdminMode, setIsAdminMode] = useState(false);
+  const [adminPassword, setAdminPassword] = useState("");
+
+  const [systemData, setSystemData] = useState({
+    konsulter: {},
+    kunder: {},
+    uppdrag: {},
+    arbetstider: {},
+  });
+
+  const standardSatser = {
+    arbetgivaravgift_procent: 31.42,
+    semesterersattning_procent: 12.0,
+    pension_procent: 4.5,
+    administration_procent: 8.0,
+  };
+
+  const generateId = () => Math.random().toString(36).substr(2, 9);
 
   const navigateTo = (page) => {
     setCurrentPage(page);
@@ -26,9 +50,18 @@ const HOPWebsite = () => {
     window.scrollTo(0, 0);
   };
 
+  const handleAdminLogin = () => {
+    if (adminPassword === "HOP2025") {
+      setIsAdminMode(true);
+      navigateTo("admin-dashboard");
+    } else {
+      alert("Fel lösenord!");
+    }
+  };
+
   const Navigation = () => (
     <nav className="bg-slate-900 text-white fixed w-full top-0 z-50 shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center h-16">
           <div
             className="flex items-center cursor-pointer"
@@ -60,23 +93,26 @@ const HOPWebsite = () => {
               Tjänster
             </button>
             <button
-              onClick={() => navigateTo("companies")}
-              className="hover:text-orange-400 transition"
-            >
-              För företag
-            </button>
-            <button
-              onClick={() => navigateTo("jobs")}
-              className="hover:text-orange-400 transition"
-            >
-              Lediga jobb
-            </button>
-            <button
               onClick={() => navigateTo("contact")}
               className="hover:text-orange-400 transition"
             >
               Kontakt
             </button>
+            {isAdminMode ? (
+              <button
+                onClick={() => navigateTo("admin-dashboard")}
+                className="bg-orange-500 px-4 py-2 rounded-lg hover:bg-orange-600 transition"
+              >
+                Admin
+              </button>
+            ) : (
+              <button
+                onClick={() => navigateTo("admin-login")}
+                className="text-gray-400 hover:text-orange-400 transition text-sm"
+              >
+                Admin
+              </button>
+            )}
           </div>
 
           <button
@@ -109,125 +145,678 @@ const HOPWebsite = () => {
             Tjänster
           </button>
           <button
-            onClick={() => navigateTo("companies")}
-            className="block w-full text-left px-4 py-2 hover:bg-slate-700"
-          >
-            För företag
-          </button>
-          <button
-            onClick={() => navigateTo("jobs")}
-            className="block w-full text-left px-4 py-2 hover:bg-slate-700"
-          >
-            Lediga jobb
-          </button>
-          <button
             onClick={() => navigateTo("contact")}
             className="block w-full text-left px-4 py-2 hover:bg-slate-700"
           >
             Kontakt
+          </button>
+          <button
+            onClick={() =>
+              navigateTo(isAdminMode ? "admin-dashboard" : "admin-login")
+            }
+            className="block w-full text-left px-4 py-2 hover:bg-slate-700 border-t border-slate-600"
+          >
+            {isAdminMode ? "Admin Dashboard" : "Admin Login"}
           </button>
         </div>
       )}
     </nav>
   );
 
-  const Footer = () => (
-    <footer className="bg-slate-900 text-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-8">
-          <div>
-            <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-1 rounded-lg font-bold text-xl inline-block mb-4">
-              HOP
+  const AdminLoginPage = () => (
+    <div className="pt-20 min-h-screen bg-gray-50">
+      <div className="max-w-md mx-auto px-4 py-16">
+        <div className="bg-white rounded-xl shadow-lg p-8">
+          <div className="text-center mb-8">
+            <div className="bg-orange-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Settings className="text-white" size={32} />
             </div>
-            <p className="text-gray-400 text-sm">
-              Rätt personal, på rätt plats – när du behöver det.
+            <h1 className="text-3xl font-bold text-slate-900">Admin Login</h1>
+            <p className="text-gray-600 mt-2">
+              Logga in för att hantera systemet
             </p>
           </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Snabblänkar</h3>
-            <div className="space-y-2 text-sm">
-              <button
-                onClick={() => navigateTo("about")}
-                className="block hover:text-orange-400"
-              >
-                Om oss
-              </button>
-              <button
-                onClick={() => navigateTo("services")}
-                className="block hover:text-orange-400"
-              >
-                Tjänster
-              </button>
-              <button
-                onClick={() => navigateTo("companies")}
-                className="block hover:text-orange-400"
-              >
-                För företag
-              </button>
-              <button
-                onClick={() => navigateTo("jobs")}
-                className="block hover:text-orange-400"
-              >
-                Lediga jobb
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Kontakt</h3>
-            <div className="space-y-2 text-sm text-gray-400">
-              <div className="flex items-center gap-2">
-                <Mail size={16} />
-                <span>Saadimuhumed@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone size={16} />
-                <span>+46 733659654 </span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Följ oss</h3>
-            <div className="flex gap-4">
-              <a href="#" className="hover:text-orange-400">
-                LinkedIn
-              </a>
-              <a href="#" className="hover:text-orange-400">
-                Instagram
-              </a>
-              <a href="#" className="hover:text-orange-400">
-                Facebook
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; 2025 HOP - Hire On Point. Alla rättigheter förbehållna.</p>
-          <div className="mt-2 space-x-4">
+          <div className="space-y-4">
+            <input
+              type="password"
+              placeholder="Lösenord"
+              value={adminPassword}
+              onChange={(e) => setAdminPassword(e.target.value)}
+              onKeyPress={(e) => e.key === "Enter" && handleAdminLogin()}
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+            />
             <button
-              onClick={() => navigateTo("privacy")}
-              className="hover:text-orange-400"
+              onClick={handleAdminLogin}
+              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg transition"
             >
-              Integritetspolicy
+              Logga in
             </button>
-            <button
-              onClick={() => navigateTo("terms")}
-              className="hover:text-orange-400"
-            >
-              Villkor
-            </button>
+            <p className="text-sm text-gray-500 text-center">
+              Demo lösenord: HOP2025
+            </p>
           </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
+
+  const AdminDashboard = () => {
+    const totalKonsulter = Object.keys(systemData.konsulter).length;
+    const totalKunder = Object.keys(systemData.kunder).length;
+    const totalUppdrag = Object.keys(systemData.uppdrag).length;
+    const aktiva_uppdrag = Object.values(systemData.uppdrag).filter(
+      (u) => u.status === "Aktivt"
+    ).length;
+    const totalOmsattning = Object.values(systemData.arbetstider).reduce(
+      (sum, at) => sum + (at.forsaljning?.total_forsaljning || 0),
+      0
+    );
+
+    return (
+      <div className="pt-20 min-h-screen bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="mb-8">
+            <h1 className="text-4xl font-bold text-slate-900 mb-2">
+              Admin Dashboard
+            </h1>
+            <p className="text-gray-600">
+              Översikt och hantering av HOP-systemet
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-6 mb-8">
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="bg-blue-100 p-3 rounded-lg">
+                  <Users className="text-blue-600" size={24} />
+                </div>
+                <span className="text-3xl font-bold text-slate-900">
+                  {totalKonsulter}
+                </span>
+              </div>
+              <h3 className="text-gray-600 font-medium">Konsulter</h3>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="bg-green-100 p-3 rounded-lg">
+                  <Briefcase className="text-green-600" size={24} />
+                </div>
+                <span className="text-3xl font-bold text-slate-900">
+                  {totalKunder}
+                </span>
+              </div>
+              <h3 className="text-gray-600 font-medium">Kunder</h3>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="bg-orange-100 p-3 rounded-lg">
+                  <FileText className="text-orange-600" size={24} />
+                </div>
+                <span className="text-3xl font-bold text-slate-900">
+                  {aktiva_uppdrag}/{totalUppdrag}
+                </span>
+              </div>
+              <h3 className="text-gray-600 font-medium">Aktiva Uppdrag</h3>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="bg-purple-100 p-3 rounded-lg">
+                  <DollarSign className="text-purple-600" size={24} />
+                </div>
+                <span className="text-3xl font-bold text-slate-900">
+                  {Math.round(totalOmsattning / 1000)}k
+                </span>
+              </div>
+              <h3 className="text-gray-600 font-medium">Total Omsättning</h3>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <button
+              onClick={() => navigateTo("admin-konsulter")}
+              className="bg-white hover:bg-gray-50 rounded-xl shadow-md p-6 text-left transition group"
+            >
+              <UserPlus
+                className="text-blue-600 mb-3 group-hover:scale-110 transition"
+                size={32}
+              />
+              <h3 className="font-bold text-slate-900 mb-1">
+                Hantera Konsulter
+              </h3>
+              <p className="text-sm text-gray-600">
+                Registrera och hantera personal
+              </p>
+            </button>
+
+            <button
+              onClick={() => navigateTo("admin-kunder")}
+              className="bg-white hover:bg-gray-50 rounded-xl shadow-md p-6 text-left transition group"
+            >
+              <Briefcase
+                className="text-green-600 mb-3 group-hover:scale-110 transition"
+                size={32}
+              />
+              <h3 className="font-bold text-slate-900 mb-1">Hantera Kunder</h3>
+              <p className="text-sm text-gray-600">
+                Lägg till och hantera kundföretag
+              </p>
+            </button>
+
+            <button
+              onClick={() => navigateTo("admin-uppdrag")}
+              className="bg-white hover:bg-gray-50 rounded-xl shadow-md p-6 text-left transition group"
+            >
+              <FileText
+                className="text-orange-600 mb-3 group-hover:scale-110 transition"
+                size={32}
+              />
+              <h3 className="font-bold text-slate-900 mb-1">Uppdrag</h3>
+              <p className="text-sm text-gray-600">
+                Skapa och tilldela uppdrag
+              </p>
+            </button>
+
+            <button
+              onClick={() => navigateTo("admin-arbetstid")}
+              className="bg-white hover:bg-gray-50 rounded-xl shadow-md p-6 text-left transition group"
+            >
+              <Clock
+                className="text-purple-600 mb-3 group-hover:scale-110 transition"
+                size={32}
+              />
+              <h3 className="font-bold text-slate-900 mb-1">Arbetstid</h3>
+              <p className="text-sm text-gray-600">Registrera arbetstimmar</p>
+            </button>
+          </div>
+
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">
+              Senaste aktiviteter
+            </h2>
+            <div className="space-y-4">
+              {Object.keys(systemData.arbetstider).length === 0 ? (
+                <p className="text-gray-500 text-center py-8">
+                  Inga aktiviteter ännu
+                </p>
+              ) : (
+                Object.values(systemData.arbetstider)
+                  .slice(0, 5)
+                  .map((at, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between p-4 bg-gray-50 rounded-lg"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div className="bg-orange-100 p-2 rounded-lg">
+                          <Clock className="text-orange-600" size={20} />
+                        </div>
+                        <div>
+                          <p className="font-semibold text-slate-900">
+                            {at.konsult_namn} - {at.uppdrag_namn}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            {at.datum} • {at.arbetstimmar}h •{" "}
+                            {at.forsaljning?.total_forsaljning.toFixed(0)} kr
+                          </p>
+                        </div>
+                      </div>
+                      <CheckCircle className="text-green-500" size={20} />
+                    </div>
+                  ))
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const AdminKonsulter = () => {
+    const [showForm, setShowForm] = useState(false);
+    const [formData, setFormData] = useState({
+      namn: "",
+      kompetens: "Lagerarbetare",
+      erfarenhet: "Medior",
+      baslon_per_timme: "",
+      legitimation: false,
+      korkort: false,
+    });
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      const id = generateId();
+      setSystemData((prev) => ({
+        ...prev,
+        konsulter: {
+          ...prev.konsulter,
+          [id]: {
+            ...formData,
+            id,
+            aktiv: true,
+            total_timmar: 0,
+            registrerad: new Date().toISOString(),
+          },
+        },
+      }));
+      setShowForm(false);
+      setFormData({
+        namn: "",
+        kompetens: "Lagerarbetare",
+        erfarenhet: "Medior",
+        baslon_per_timme: "",
+        legitimation: false,
+        korkort: false,
+      });
+      alert("✅ Konsult registrerad!");
+    };
+
+    return (
+      <div className="pt-20 min-h-screen bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="flex items-center gap-4 mb-8">
+            <button
+              onClick={() => navigateTo("admin-dashboard")}
+              className="p-2 hover:bg-gray-200 rounded-lg"
+            >
+              <ArrowLeft size={24} />
+            </button>
+            <div>
+              <h1 className="text-4xl font-bold text-slate-900">Konsulter</h1>
+              <p className="text-gray-600">Hantera din personal</p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="mb-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition flex items-center gap-2"
+          >
+            <Plus size={20} />
+            Registrera ny konsult
+          </button>
+
+          {showForm && (
+            <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+              <h2 className="text-2xl font-bold text-slate-900 mb-6">
+                Ny konsult
+              </h2>
+              <div className="space-y-4">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    placeholder="Namn *"
+                    required
+                    value={formData.namn}
+                    onChange={(e) =>
+                      setFormData({ ...formData, namn: e.target.value })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  />
+                  <select
+                    value={formData.kompetens}
+                    onChange={(e) =>
+                      setFormData({ ...formData, kompetens: e.target.value })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option>Lagerarbetare</option>
+                    <option>Truckförare</option>
+                    <option>Chaufför</option>
+                    <option>Produktionsarbetare</option>
+                    <option>Plock/Pack</option>
+                  </select>
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <select
+                    value={formData.erfarenhet}
+                    onChange={(e) =>
+                      setFormData({ ...formData, erfarenhet: e.target.value })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option>Junior</option>
+                    <option>Medior</option>
+                    <option>Senior</option>
+                    <option>Expert</option>
+                  </select>
+                  <input
+                    type="number"
+                    placeholder="Timlön (kr) *"
+                    required
+                    value={formData.baslon_per_timme}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        baslon_per_timme: parseFloat(e.target.value),
+                      })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  />
+                </div>
+                <div className="flex gap-6">
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={formData.korkort}
+                      onChange={(e) =>
+                        setFormData({ ...formData, korkort: e.target.checked })
+                      }
+                      className="w-5 h-5"
+                    />
+                    <span>Körkort</span>
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={formData.legitimation}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          legitimation: e.target.checked,
+                        })
+                      }
+                      className="w-5 h-5"
+                    />
+                    <span>Truckkort</span>
+                  </label>
+                </div>
+                <div className="flex gap-4">
+                  <button
+                    onClick={handleSubmit}
+                    className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition"
+                  >
+                    Spara konsult
+                  </button>
+                  <button
+                    onClick={() => setShowForm(false)}
+                    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition"
+                  >
+                    Avbryt
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div className="p-6 border-b">
+              <h2 className="text-2xl font-bold text-slate-900">
+                Registrerade konsulter (
+                {Object.keys(systemData.konsulter).length})
+              </h2>
+            </div>
+            {Object.keys(systemData.konsulter).length === 0 ? (
+              <div className="p-12 text-center text-gray-500">
+                <Users className="mx-auto mb-4 text-gray-400" size={48} />
+                <p>Inga konsulter registrerade ännu</p>
+              </div>
+            ) : (
+              <table className="w-full">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Namn
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Kompetens
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Erfarenhet
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Timlön
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {Object.entries(systemData.konsulter).map(([id, k]) => (
+                    <tr key={id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium">{k.namn}</td>
+                      <td className="px-6 py-4">{k.kompetens}</td>
+                      <td className="px-6 py-4">{k.erfarenhet}</td>
+                      <td className="px-6 py-4">{k.baslon_per_timme} kr/h</td>
+                      <td className="px-6 py-4">
+                        <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+                          Aktiv
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const AdminKunder = () => {
+    const [showForm, setShowForm] = useState(false);
+    const [formData, setFormData] = useState({
+      foretag: "",
+      kontaktperson: "",
+      epost: "",
+      telefon: "",
+      verksamhetstyp: "Lager",
+      paslag_procent: 30,
+    });
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      const id = generateId();
+      setSystemData((prev) => ({
+        ...prev,
+        kunder: {
+          ...prev.kunder,
+          [id]: {
+            ...formData,
+            id,
+            aktiv: true,
+            uppdrag: [],
+            registrerad: new Date().toISOString(),
+          },
+        },
+      }));
+      setShowForm(false);
+      setFormData({
+        foretag: "",
+        kontaktperson: "",
+        epost: "",
+        telefon: "",
+        verksamhetstyp: "Lager",
+        paslag_procent: 30,
+      });
+      alert("✅ Kund registrerad!");
+    };
+
+    return (
+      <div className="pt-20 min-h-screen bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="flex items-center gap-4 mb-8">
+            <button
+              onClick={() => navigateTo("admin-dashboard")}
+              className="p-2 hover:bg-gray-200 rounded-lg"
+            >
+              <ArrowLeft size={24} />
+            </button>
+            <div>
+              <h1 className="text-4xl font-bold">Kunder</h1>
+              <p className="text-gray-600">Hantera kundföretag</p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="mb-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition flex items-center gap-2"
+          >
+            <Plus size={20} />
+            Registrera ny kund
+          </button>
+
+          {showForm && (
+            <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+              <h2 className="text-2xl font-bold mb-6">Ny kund</h2>
+              <div className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Företagsnamn *"
+                  required
+                  value={formData.foretag}
+                  onChange={(e) =>
+                    setFormData({ ...formData, foretag: e.target.value })
+                  }
+                  className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                />
+                <div className="grid md:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    placeholder="Kontaktperson *"
+                    required
+                    value={formData.kontaktperson}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        kontaktperson: e.target.value,
+                      })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  />
+                  <input
+                    type="email"
+                    placeholder="E-post *"
+                    required
+                    value={formData.epost}
+                    onChange={(e) =>
+                      setFormData({ ...formData, epost: e.target.value })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  />
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <input
+                    type="tel"
+                    placeholder="Telefon *"
+                    required
+                    value={formData.telefon}
+                    onChange={(e) =>
+                      setFormData({ ...formData, telefon: e.target.value })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  />
+                  <select
+                    value={formData.verksamhetstyp}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        verksamhetstyp: e.target.value,
+                      })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option>Lager</option>
+                    <option>Logistik</option>
+                    <option>Transport</option>
+                    <option>Event</option>
+                    <option>Produktion</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    Påslag % (standard 30%)
+                  </label>
+                  <input
+                    type="number"
+                    value={formData.paslag_procent}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        paslag_procent: parseFloat(e.target.value),
+                      })
+                    }
+                    className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-orange-500"
+                  />
+                </div>
+                <div className="flex gap-4">
+                  <button
+                    onClick={handleSubmit}
+                    className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition"
+                  >
+                    Spara kund
+                  </button>
+                  <button
+                    onClick={() => setShowForm(false)}
+                    className="px-6 py-3 border rounded-lg hover:bg-gray-50 transition"
+                  >
+                    Avbryt
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div className="p-6 border-b">
+              <h2 className="text-2xl font-bold">
+                Registrerade kunder ({Object.keys(systemData.kunder).length})
+              </h2>
+            </div>
+            {Object.keys(systemData.kunder).length === 0 ? (
+              <div className="p-12 text-center text-gray-500">
+                <Briefcase className="mx-auto mb-4 text-gray-400" size={48} />
+                <p>Inga kunder registrerade ännu</p>
+              </div>
+            ) : (
+              <table className="w-full">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Företag
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Kontaktperson
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Typ
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Påslag
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {Object.entries(systemData.kunder).map(([id, k]) => (
+                    <tr key={id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 font-medium">{k.foretag}</td>
+                      <td className="px-6 py-4">{k.kontaktperson}</td>
+                      <td className="px-6 py-4">{k.verksamhetstyp}</td>
+                      <td className="px-6 py-4">{k.paslag_procent}%</td>
+                      <td className="px-6 py-4">
+                        <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+                          Aktiv
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   const HomePage = () => (
     <div>
-      {/* Hero Section */}
       <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-orange-900 text-white pt-24 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
@@ -240,13 +829,13 @@ const HOPWebsite = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <button
-                onClick={() => navigateTo("companies")}
+                onClick={() => navigateTo("contact")}
                 className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg transition flex items-center justify-center gap-2"
               >
                 Begär offert <ChevronRight size={20} />
               </button>
               <button
-                onClick={() => navigateTo("jobs")}
+                onClick={() => navigateTo("contact")}
                 className="bg-white text-slate-900 hover:bg-gray-100 font-semibold px-8 py-4 rounded-lg transition"
               >
                 Bli en del av HOP-teamet
@@ -256,7 +845,6 @@ const HOPWebsite = () => {
         </div>
       </div>
 
-      {/* Våra styrkor */}
       <div className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8">
@@ -299,7 +887,6 @@ const HOPWebsite = () => {
         </div>
       </div>
 
-      {/* Branscher */}
       <div className="py-16 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">
@@ -341,20 +928,13 @@ const HOPWebsite = () => {
                 <h3 className="font-bold text-lg mb-2 text-slate-900">
                   {item.title}
                 </h3>
-                <p className="text-gray-600 text-sm mb-4">{item.desc}</p>
-                <button
-                  onClick={() => navigateTo("services")}
-                  className="text-orange-600 font-semibold text-sm hover:underline"
-                >
-                  Läs mer →
-                </button>
+                <p className="text-gray-600 text-sm">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Testimonial */}
       <div className="py-16 px-4 bg-slate-900 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <Star className="text-orange-500 mx-auto mb-6" size={48} />
@@ -362,11 +942,12 @@ const HOPWebsite = () => {
             "Vi använder HOP när vi behöver extra lagerpersonal under högsäsong.
             De levererar alltid snabbt och pålitligt."
           </blockquote>
-          <p className="text-gray-400">– Anders L., Lagerchef, Svensk Cater</p>
+          <p className="text-gray-400">
+            – Anders L., Lagerchef, Svensk Logistik AB
+          </p>
         </div>
       </div>
 
-      {/* Final CTA */}
       <div className="py-16 px-4 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-6">
           Behöver du personal? Kontakta oss idag!
@@ -381,821 +962,167 @@ const HOPWebsite = () => {
     </div>
   );
 
-  const AboutPage = () => (
-    <div className="pt-20">
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Vi förenklar bemanning – med hjärta och precision
-          </h1>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 py-16">
-        <div className="prose prose-lg max-w-none">
-          <p className="text-xl text-gray-700 mb-8">
-            HOP grundades med en enkel vision: att förena företag och arbetare
-            med rätt kompetens, minska stress och skapa trygga jobb. Vi tror på
-            snabba lösningar utan att kompromissa med kvalitet.
-          </p>
-
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">
-            Våra värderingar
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-orange-50 p-6 rounded-xl">
-              <h3 className="text-xl font-bold text-slate-900 mb-3">
-                ⚡ Snabbhet
-              </h3>
-              <p className="text-gray-700">
-                När du behöver personal snabbt levererar vi inom 24 timmar. Inga
-                långa väntetider.
-              </p>
+  const ContactPage = () => (
+    <div className="pt-20 min-h-screen bg-gray-50">
+      <div className="max-w-4xl mx-auto px-4 py-16 text-center">
+        <h1 className="text-4xl font-bold text-slate-900 mb-6">Kontakta oss</h1>
+        <div className="bg-white rounded-xl shadow-lg p-8">
+          <div className="space-y-6">
+            <div className="flex items-center justify-center gap-4">
+              <Mail className="text-orange-600" size={32} />
+              <div className="text-left">
+                <p className="font-semibold text-slate-900">E-post</p>
+                <a
+                  href="mailto:Saadimuhumed@gmail.com"
+                  className="text-orange-600 hover:underline"
+                >
+                  Saadimuhumed@gmail.com
+                </a>
+              </div>
             </div>
-
-            <div className="bg-blue-50 p-6 rounded-xl">
-              <h3 className="text-xl font-bold text-slate-900 mb-3">
-                💎 Kvalitet
-              </h3>
-              <p className="text-gray-700">
-                Vi matchar rätt person med rätt uppdrag. Kvalitet före
-                kvantitet, alltid.
-              </p>
+            <div className="flex items-center justify-center gap-4">
+              <Phone className="text-orange-600" size={32} />
+              <div className="text-left">
+                <p className="font-semibold text-slate-900">Telefon</p>
+                <p className="text-gray-600">+46 733659654</p>
+              </div>
             </div>
-
-            <div className="bg-green-50 p-6 rounded-xl">
-              <h3 className="text-xl font-bold text-slate-900 mb-3">
-                🤝 Ärlighet
-              </h3>
-              <p className="text-gray-700">
-                Transparenta priser, inga dolda kostnader. Vi säger som det är.
-              </p>
-            </div>
-
-            <div className="bg-purple-50 p-6 rounded-xl">
-              <h3 className="text-xl font-bold text-slate-900 mb-3">
-                ❤️ Respekt
-              </h3>
-              <p className="text-gray-700">
-                Vi behandlar varje medarbetare och kund med respekt och värme.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-slate-900 text-white p-8 rounded-xl text-center">
-            <h3 className="text-2xl font-bold mb-4">Redo att samarbeta?</h3>
-            <p className="mb-6">
-              Låt oss hjälpa dig hitta rätt personal för ditt företag.
-            </p>
-            <button
-              onClick={() => navigateTo("contact")}
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg transition"
-            >
-              Kontakta oss
-            </button>
           </div>
         </div>
       </div>
     </div>
   );
 
-  const ServicesPage = () => (
-    <div className="pt-20">
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Våra tjänster</h1>
-          <p className="text-xl text-gray-300">
-            Flexibel bemanning inom flera branscher
-          </p>
-        </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="space-y-8">
-          {[
-            {
-              title: "Lagerpersonal",
-              desc: "Vi tillhandahåller erfaren personal för alla lagerverksamheter. Från plock och pack till truckförare och sorteringsarbete.",
-              items: [
-                "Plock & pack",
-                "Truckförare (A-C kort)",
-                "Sortering & kvalitetskontroll",
-                "Varumottagning",
-              ],
-            },
-            {
-              title: "Transport & Distribution",
-              desc: "Chaufförer med rätt behörighet och erfarenhet för att hålla dina leveranser i rörelse.",
-              items: [
-                "Chaufförer B-körkort",
-                "Chaufförer C-körkort",
-                "Leveransassistenter",
-                "Kurirservice",
-              ],
-            },
-            {
-              title: "Logistik & Produktion",
-              desc: "Kompetent personal för effektiv orderhantering och produktionsflöde.",
-              items: [
-                "Orderhantering",
-                "Varumottagning",
-                "Inventering",
-                "Produktionsassistenter",
-              ],
-            },
-            {
-              title: "Event & Service",
-              desc: "Flexibel personal för events, catering och serviceuppdrag.",
-              items: [
-                "Monteringshjälp",
-                "Servering & catering",
-                "Flytt & uppställning",
-                "Eventsupport",
-              ],
-            },
-          ].map((service, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition"
-            >
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">
-                {service.title}
-              </h2>
-              <p className="text-gray-700 mb-6">{service.desc}</p>
-              <ul className="grid md:grid-cols-2 gap-3">
-                {service.items.map((item, i) => (
-                  <li key={i} className="flex items-center gap-2 text-gray-700">
-                    <CheckCircle className="text-green-500" size={20} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+  const Footer = () => (
+    <footer className="bg-slate-900 text-white py-12">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid md:grid-cols-4 gap-8">
+          <div>
+            <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-1 rounded-lg font-bold text-xl inline-block mb-4">
+              HOP
             </div>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <button
-            onClick={() => navigateTo("companies")}
-            className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg transition text-lg"
-          >
-            Begär offert för bemanning
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
-  const CompaniesPage = () => {
-    const [formData, setFormData] = useState({
-      company: "",
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    });
-
-    const handleSubmit = (e) => {
-      e.preventDefault();
-      const mailtoLink = `mailto:Saadimuhumed@gmail.com?subject=Offertförfrågan från ${formData.company}&body=Företag: ${formData.company}%0D%0ANamn: ${formData.name}%0D%0AE-post: ${formData.email}%0D%0ATelefon: ${formData.phone}%0D%0A%0D%0AMeddelande:%0D%0A${formData.message}`;
-      window.location.href = mailtoLink;
-    };
-
-    return (
-      <div className="pt-20">
-        <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">För företag</h1>
-            <p className="text-xl text-gray-300">
-              Snabb och flexibel bemanningslösning
+            <p className="text-gray-400 text-sm">
+              Rätt personal, på rätt plats – när du behöver det.
             </p>
           </div>
-        </div>
 
-        <div className="max-w-6xl mx-auto px-4 py-16">
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold text-center text-slate-900 mb-12">
-              Så fungerar det
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="bg-orange-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-                  1
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-slate-900">
-                  Beskriv ert behov
-                </h3>
-                <p className="text-gray-600">
-                  Fyll i formuläret eller ring oss. Berätta vilken kompetens ni
-                  söker och när.
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="bg-orange-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-                  2
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-slate-900">
-                  Vi matchar rätt personal
-                </h3>
-                <p className="text-gray-600">
-                  Vi går igenom vårt nätverk och hittar den bästa kandidaten för
-                  uppdraget.
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="bg-orange-500 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-                  3
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-slate-900">
-                  Ni får hjälp snabbt
-                </h3>
-                <p className="text-gray-600">
-                  Personal på plats inom 24 timmar. Vi sköter administration och
-                  lönehantering.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-blue-50 rounded-xl p-8 mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">
-              Fördelar med HOP
-            </h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {[
-                "Tidsbesparande – fokusera på er kärnverksamhet",
-                "Inga dolda kostnader – transparenta priser",
-                "Personlig kontaktperson – alltid tillgänglig",
-                "Kvalitetssäkrad personal – noggrann matchning",
-                "Flexibla lösningar – kort eller långt uppdrag",
-                "Vi sköter administration – enkelt för er",
-              ].map((benefit, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <CheckCircle
-                    className="text-green-500 mt-1 flex-shrink-0"
-                    size={20}
-                  />
-                  <span className="text-gray-700">{benefit}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-lg p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">
-              Begär offert
-            </h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  placeholder="Företagsnamn *"
-                  required
-                  value={formData.company}
-                  onChange={(e) =>
-                    setFormData({ ...formData, company: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-                <input
-                  type="text"
-                  placeholder="Ditt namn *"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="email"
-                  placeholder="E-post *"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-                <input
-                  type="tel"
-                  placeholder="Telefon *"
-                  required
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-              </div>
-
-              <textarea
-                placeholder="Beskriv ert behov (typ av personal, antal, startdatum, etc.) *"
-                required
-                rows="5"
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              ></textarea>
-
+          <div>
+            <h3 className="font-semibold mb-4">Snabblänkar</h3>
+            <div className="space-y-2 text-sm">
               <button
-                type="submit"
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg transition"
+                onClick={() => navigateTo("about")}
+                className="block hover:text-orange-400"
               >
-                Skicka offertförfrågan
+                Om oss
               </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  const JobsPage = () => {
-    const [formData, setFormData] = useState({
-      name: "",
-      email: "",
-      phone: "",
-      experience: "",
-      driving: "",
-      forklift: "",
-      cv: "",
-    });
-
-    const handleSubmit = (e) => {
-      e.preventDefault();
-      const mailtoLink = `mailto:Saadimuhumed@gmail.com?subject=Jobbansökan från ${formData.name}&body=Namn: ${formData.name}%0D%0AE-post: ${formData.email}%0D%0ATelefon: ${formData.phone}%0D%0AErfarenhet: ${formData.experience}%0D%0AKörkort: ${formData.driving}%0D%0ATruckkort: ${formData.forklift}`;
-      window.location.href = mailtoLink;
-    };
-
-    return (
-      <div className="pt-20">
-        <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Vill du jobba via HOP?
-            </h1>
-            <p className="text-xl text-gray-300">Bli en del av vårt team</p>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto px-4 py-16">
-          <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
-            <p className="text-lg text-gray-700 mb-6">
-              Vi söker engagerade personer inom lager, logistik och service. Hos
-              oss får du kollektivavtal, rättvisa villkor och utbetalning varje
-              månad.
-            </p>
-
-            <div className="bg-blue-50 rounded-lg p-6 mb-8">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">
-                Vad vi erbjuder:
-              </h3>
-              <ul className="space-y-2">
-                {[
-                  "Kollektivavtal och trygga anställningsvillkor",
-                  "Månatlig löneutbetalning",
-                  "Varierande och flexibla uppdrag",
-                  "Möjlighet till kompetensutveckling",
-                  "Personlig kontakt med bemanningspartner",
-                  "Snabb rekryteringsprocess",
-                ].map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-center gap-2 text-gray-700"
-                  >
-                    <CheckCircle className="text-green-500" size={20} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <h3 className="text-2xl font-bold text-slate-900 mb-6">
-              Skicka din ansökan
-            </h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                placeholder="Namn *"
-                required
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
-
-              <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="email"
-                  placeholder="E-post *"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-                <input
-                  type="tel"
-                  placeholder="Telefon *"
-                  required
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-              </div>
-
-              <textarea
-                placeholder="Berätta om din erfarenhet (lager, logistik, transport, etc.) *"
-                required
-                rows="4"
-                value={formData.experience}
-                onChange={(e) =>
-                  setFormData({ ...formData, experience: e.target.value })
-                }
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              ></textarea>
-
-              <div className="grid md:grid-cols-2 gap-4">
-                <select
-                  value={formData.driving}
-                  onChange={(e) =>
-                    setFormData({ ...formData, driving: e.target.value })
-                  }
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                >
-                  <option value="">Har du körkort? *</option>
-                  <option value="B">Ja, B-körkort</option>
-                  <option value="C">Ja, C-körkort</option>
-                  <option value="Nej">Nej</option>
-                </select>
-
-                <select
-                  value={formData.forklift}
-                  onChange={(e) =>
-                    setFormData({ ...formData, forklift: e.target.value })
-                  }
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                >
-                  <option value="">Har du truckkort? *</option>
-                  <option value="A">Ja, A-truckkort</option>
-                  <option value="B">Ja, B-truckkort</option>
-                  <option value="C">Ja, C-truckkort</option>
-                  <option value="Nej">Nej</option>
-                </select>
-              </div>
-
-              <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                <p className="text-gray-600 mb-2">📎 Bifoga CV (valfritt)</p>
-                <p className="text-sm text-gray-500">
-                  Skicka ditt CV till Saadimuhumed@gmail.com
-                </p>
-              </div>
-
               <button
-                type="submit"
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg transition flex items-center justify-center gap-2"
+                onClick={() => navigateTo("services")}
+                className="block hover:text-orange-400"
               >
-                <Send size={20} />
-                Skicka ansökan
+                Tjänster
               </button>
-            </form>
+              <button
+                onClick={() => navigateTo("contact")}
+                className="block hover:text-orange-400"
+              >
+                Kontakt
+              </button>
+            </div>
           </div>
-        </div>
-      </div>
-    );
-  };
 
-  const ContactPage = () => {
-    const [formData, setFormData] = useState({
-      name: "",
-      company: "",
-      email: "",
-      phone: "",
-      message: "",
-    });
-
-    const handleSubmit = (e) => {
-      e.preventDefault();
-      const mailtoLink = `mailto:Saadimuhumed@gmail.com?subject=Kontakt från ${formData.name}&body=Namn: ${formData.name}%0D%0AFöretag: ${formData.company}%0D%0AE-post: ${formData.email}%0D%0ATelefon: ${formData.phone}%0D%0A%0D%0AMeddelande:%0D%0A${formData.message}`;
-      window.location.href = mailtoLink;
-    };
-
-    return (
-      <div className="pt-20">
-        <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Kontakta oss
-            </h1>
-            <p className="text-xl text-gray-300">
-              Vi ser fram emot att höra från dig
-            </p>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto px-4 py-16">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">
-                Hör av dig!
-              </h2>
-              <p className="text-gray-700 mb-8">
-                Har du frågor om våra tjänster eller vill du få en offert? Fyll
-                i formuläret så återkommer vi så snart som möjligt.
-              </p>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="bg-orange-100 p-3 rounded-lg">
-                    <Mail className="text-orange-600" size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">
-                      E-post
-                    </h3>
-                    <a
-                      href="mailto:Saadimuhumed@gmail.com"
-                      className="text-gray-700 hover:text-orange-600"
-                    >
-                      Saadimuhumed@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="bg-blue-100 p-3 rounded-lg">
-                    <Phone className="text-blue-600" size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">
-                      Telefon
-                    </h3>
-                    <p className="text-gray-700">+46 73 365 96 54</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="bg-green-100 p-3 rounded-lg">
-                    <MapPin className="text-green-600" size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 mb-1">
-                      Kontor
-                    </h3>
-                    <p className="text-gray-700">Stockholm, Sverige</p>
-                  </div>
-                </div>
+          <div>
+            <h3 className="font-semibold mb-4">Kontakt</h3>
+            <div className="space-y-2 text-sm text-gray-400">
+              <div className="flex items-center gap-2">
+                <Mail size={16} />
+                <span>Saadimuhumed@gmail.com</span>
               </div>
-
-              <div className="mt-8 pt-8 border-t border-gray-200">
-                <h3 className="font-semibold text-slate-900 mb-4">
-                  Följ oss på sociala medier
-                </h3>
-                <div className="flex gap-4">
-                  <a
-                    href="#"
-                    className="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="#"
-                    className="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition"
-                  >
-                    Instagram
-                  </a>
-                  <a
-                    href="#"
-                    className="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition"
-                  >
-                    Facebook
-                  </a>
-                </div>
+              <div className="flex items-center gap-2">
+                <Phone size={16} />
+                <span>+46 733659654</span>
               </div>
             </div>
+          </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <h3 className="text-2xl font-bold text-slate-900 mb-6">
-                Skicka meddelande
-              </h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <input
-                  type="text"
-                  placeholder="Ditt namn *"
-                  required
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-
-                <input
-                  type="text"
-                  placeholder="Företag (valfritt)"
-                  value={formData.company}
-                  onChange={(e) =>
-                    setFormData({ ...formData, company: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-
-                <input
-                  type="email"
-                  placeholder="E-post *"
-                  required
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-
-                <input
-                  type="tel"
-                  placeholder="Telefon *"
-                  required
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-
-                <textarea
-                  placeholder="Ditt meddelande *"
-                  required
-                  rows="5"
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                ></textarea>
-
-                <button
-                  type="submit"
-                  className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-lg transition flex items-center justify-center gap-2"
-                >
-                  <Send size={20} />
-                  Skicka meddelande
-                </button>
-              </form>
+          <div>
+            <h3 className="font-semibold mb-4">Följ oss</h3>
+            <div className="flex gap-4">
+              <a href="#" className="hover:text-orange-400">
+                LinkedIn
+              </a>
+              <a href="#" className="hover:text-orange-400">
+                Instagram
+              </a>
             </div>
           </div>
         </div>
-      </div>
-    );
-  };
 
-  const PrivacyPage = () => (
-    <div className="pt-20">
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Integritetspolicy
-          </h1>
+        <div className="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+          <p>&copy; 2025 HOP - Hire On Point. Alla rättigheter förbehållna.</p>
         </div>
       </div>
-
-      <div className="max-w-4xl mx-auto px-4 py-16">
-        <div className="prose prose-lg max-w-none">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">
-            GDPR och dataskydd
-          </h2>
-          <p className="text-gray-700 mb-6">
-            HOP (Hire On Point) respekterar din integritet och är engagerade i
-            att skydda dina personuppgifter. Denna policy beskriver hur vi
-            samlar in, använder och skyddar din information.
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">
-            Vilka uppgifter samlar vi in?
-          </h3>
-          <p className="text-gray-700 mb-4">
-            Vi samlar in uppgifter som du frivilligt lämnar till oss via våra
-            kontaktformulär, inklusive namn, e-postadress, telefonnummer och
-            information om din arbetslivserfarenhet.
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">
-            Hur använder vi dina uppgifter?
-          </h3>
-          <p className="text-gray-700 mb-4">
-            Vi använder dina uppgifter för att:
-          </p>
-          <ul className="list-disc pl-6 text-gray-700 mb-6">
-            <li>Besvara dina förfrågningar</li>
-            <li>Hantera jobbansökningar</li>
-            <li>Matcha kandidater med lämpliga uppdrag</li>
-            <li>Förbättra våra tjänster</li>
-          </ul>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">
-            Dina rättigheter
-          </h3>
-          <p className="text-gray-700 mb-4">Du har rätt att:</p>
-          <ul className="list-disc pl-6 text-gray-700 mb-6">
-            <li>Begära tillgång till dina personuppgifter</li>
-            <li>Begära rättelse av felaktiga uppgifter</li>
-            <li>Begära radering av dina uppgifter</li>
-            <li>Invända mot behandling av dina uppgifter</li>
-          </ul>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">
-            Kontakta oss
-          </h3>
-          <p className="text-gray-700">
-            För frågor om vår integritetspolicy, kontakta oss på
-            Saadimuhumed@gmail.com
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-
-  const TermsPage = () => (
-    <div className="pt-20">
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Allmänna villkor
-          </h1>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 py-16">
-        <div className="prose prose-lg max-w-none">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">
-            Användning av webbplatsen
-          </h2>
-          <p className="text-gray-700 mb-6">
-            Genom att använda HOP:s webbplats godkänner du dessa villkor. Vi
-            förbehåller oss rätten att när som helst ändra dessa villkor.
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">Tjänster</h3>
-          <p className="text-gray-700 mb-6">
-            HOP tillhandahåller bemannings- och rekryteringstjänster inom
-            logistik, lager, transport och service. Alla uppdrag regleras av
-            individuella avtal mellan HOP och kunden.
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">Ansvar</h3>
-          <p className="text-gray-700 mb-6">
-            HOP ansvarar för att leverera kvalificerad personal enligt
-            överenskommelse. Vi kan inte hållas ansvariga för förseningar eller
-            problem utanför vår kontroll.
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">
-            Priser och betalning
-          </h3>
-          <p className="text-gray-700 mb-6">
-            Priser anges i individuella offerter. Betalningsvillkor är normalt
-            30 dagar från fakturadatum.
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900 mb-3">Kontakt</h3>
-          <p className="text-gray-700">
-            För frågor om våra villkor, kontakta oss på Saadimuhumed@gmail.com
-          </p>
-        </div>
-      </div>
-    </div>
+    </footer>
   );
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navigation />
-
       {currentPage === "home" && <HomePage />}
-      {currentPage === "about" && <AboutPage />}
-      {currentPage === "services" && <ServicesPage />}
-      {currentPage === "companies" && <CompaniesPage />}
-      {currentPage === "jobs" && <JobsPage />}
+      {currentPage === "admin-login" && <AdminLoginPage />}
+      {currentPage === "admin-dashboard" && <AdminDashboard />}
+      {currentPage === "admin-konsulter" && <AdminKonsulter />}
+      {currentPage === "admin-kunder" && <AdminKunder />}
       {currentPage === "contact" && <ContactPage />}
-      {currentPage === "privacy" && <PrivacyPage />}
-      {currentPage === "terms" && <TermsPage />}
-
+      {currentPage === "about" && (
+        <div className="pt-20 min-h-screen bg-gray-50">
+          <div className="max-w-4xl mx-auto px-4 py-16">
+            <h1 className="text-4xl font-bold text-slate-900 mb-6">Om HOP</h1>
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <p className="text-gray-700 mb-4">
+                HOP (Hire On Point) är ett modernt bemanningsföretag
+                specialiserat på logistik, lager och transport. Vi erbjuder
+                snabb och flexibel bemanning när företag behöver det som mest.
+              </p>
+              <p className="text-gray-700">
+                Med vår professionella approach och erfarna personal ser vi till
+                att rätt person är på rätt plats vid rätt tidpunkt.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+      {currentPage === "services" && (
+        <div className="pt-20 min-h-screen bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 py-16">
+            <h1 className="text-4xl font-bold text-slate-900 mb-12 text-center">
+              Våra tjänster
+            </h1>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-white rounded-xl shadow-lg p-8">
+                <Package className="text-orange-600 mb-4" size={48} />
+                <h3 className="text-2xl font-bold mb-4">Lagerpersonal</h3>
+                <p className="text-gray-600">
+                  Vi tillhandahåller kvalificerad lagerpersonal för plock, pack,
+                  sortering och lagerhantering.
+                </p>
+              </div>
+              <div className="bg-white rounded-xl shadow-lg p-8">
+                <Truck className="text-orange-600 mb-4" size={48} />
+                <h3 className="text-2xl font-bold mb-4">
+                  Transport & Logistik
+                </h3>
+                <p className="text-gray-600">
+                  Chaufförer och logistikpersonal för effektiv distribution och
+                  transport.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       <Footer />
     </div>
   );
 };
 
-export default HOPWebsite;
+export default HOPSystem;

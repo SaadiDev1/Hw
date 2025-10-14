@@ -192,7 +192,7 @@ const HOPSystem = () => {
               Logga in
             </button>
             <p className="text-sm text-gray-500 text-center">
-              Demo lösenord: HOP2025
+              
             </p>
           </div>
         </div>
